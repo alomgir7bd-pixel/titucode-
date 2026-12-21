@@ -9,6 +9,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: "Segoe UI", Arial, sans-serif;
@@ -51,24 +55,36 @@
       color: #e5edff;
     }
 
-    /* স্ট্যাটাস বার: নির্বাচিত ডিজাইন ও কাউন্টার দেখানোর জন্য */
-    .status-bar {
-      max-width: 1140px;
-      margin: 28px auto 0;
-      padding: 14px 24px;
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 12px;
-      text-align: center;
-      font-size: 18px;
-      font-weight: 600;
-      color: #1e3a8a;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+    /* মেনু বার */
+    .nav-bar {
+      background: #1e3f82;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    /* ৩টি পাশাপাশি কার্ড */
+    .nav-bar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .nav-bar a:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* কার্ড গ্রিড */
     .card-container {
       max-width: 1140px;
-      margin: 32px auto 48px;
+      margin: 44px auto 48px;
       padding: 0 20px;
       display: flex;
       justify-content: center;
@@ -86,7 +102,10 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* জাভাস্ক্রিপ্ট দিয়ে যুক্ত হওয়া সক্রিয় কার্ডের স্টাইল */
+    .card.hidden {
+      display: none;
+    }
+
     .card.active-card {
       transform: translateY(-6px);
       box-shadow: 0 16px 34px rgba(34, 68, 199, 0.28);
@@ -99,38 +118,105 @@
       object-fit: cover;
       border-radius: 10px;
       display: block;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e5edff;
+      color: #1e3a8a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
     .card h2 {
-      margin: 0 0 10px;
-      font-size: 24px;
-      color: #6b7280;
-      font-weight: 600;
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #1f2937;
+      font-weight: 700;
+    }
+
+    .price {
+      font-size: 17px;
+      font-weight: 700;
+      color: #2244c7;
+      margin: 0 0 8px;
     }
 
     .card p {
-      margin: 0 0 20px;
-      font-size: 15px;
+      margin: 0 0 16px;
+      font-size: 14px;
       color: #6b7280;
     }
 
-    .card button {
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-select {
       background: #2244c7;
       color: #ffffff;
       border: none;
-      padding: 10px 22px;
+      padding: 10px 14px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .card button:hover {
-      background: #1b36a3;
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    /* মোবাইলে মানানসই করার জন্য */
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    /* তথ্য সেকশন ও ফুটার */
+    .info-section {
+      max-width: 1140px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .info-box {
+      background: #ffffff;
+      flex: 1 1 320px;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .info-box h3 {
+      margin: 0 0 8px;
+      color: #1e3a8a;
+    }
+
+    .site-footer {
+      background: #1e3f82;
+      color: #e5edff;
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 14px;
+    }
+
     @media (max-width: 768px) {
       .site-header {
         flex-direction: column;
@@ -141,17 +227,12 @@
       .logo-img {
         height: 85px;
       }
-
-      .status-bar {
-        margin: 20px 16px 0;
-        font-size: 16px;
-      }
     }
   </style>
 </head>
 <body>
 
-  <header class="site-header">
+  <header class="site-header" id="top">
     <img src="./logo.png" alt="Simorina Logo" class="logo-img" />
     <div class="header-text">
       <h1>SIMORINA FASHION</h1>
@@ -159,41 +240,80 @@
     </div>
   </header>
 
-  <div id="status-bar" class="status-bar">
-    যেকোনো ডিজাইন বেছে নিন! | মোট দেখা হয়েছে: <span id="view-count">0</span> বার
-  </div>
+  <nav class="nav-bar" aria-label="প্রধান মেনু">
+    <a href="#top">হোম</a>
+    <a href="#products" onclick="filterCategory('all')">সব কালেকশন</a>
+    <a href="#products" onclick="filterCategory('stitched')">স্টিচ থ্রি-পিস</a>
+    <a href="#products" onclick="filterCategory('unstitched')">আনস্টিচ থ্রি-পিস</a>
+    <a href="#contact">যোগাযোগ</a>
+  </nav>
 
-  <main class="card-container">
-    <div class="card" id="card-1">
-      <img src="./photo1.jpg" alt="ডিজাইন ১" class="card-img" />
-      <h2>ডিজাইন ১</h2>
-      <p>নতুন কালেকশনের প্রথম আইটেম।</p>
-      <button type="button" onclick="selectDesign('card-1', 'ডিজাইন ১')">কালেকশন দেখুন</button>
+  <main class="card-container" id="products">
+    <div class="card" id="card-1" data-category="stitched">
+      <img src="./photo1.jpg" alt="স্টিচ থ্রি-পিস ডিজাইন ১" class="card-img" />
+      <span class="badge">স্টিচ থ্রি-পিস</span>
+      <h2>ডিজাইন ১ (SM-101)</h2>
+      <div class="price">৳ ২,৪৫০</div>
+      <p>রেডি-টু-ওয়্যার কাটিং, সাইজ M, L, XL।</p>
+      <div class="card-actions">
+        <button type="button" class="btn-select" onclick="selectDesign('card-1')">সিলেক্ট</button>
+        <button type="button" class="btn-whatsapp" onclick="orderOnWhatsApp('ডিজাইন ১ (SM-101)', 'স্টিচ থ্রি-পিস', '৳ ২,৪৫০')">হোয়াটসঅ্যাপে কিনুন</button>
+      </div>
     </div>
 
-    <div class="card" id="card-2">
-      <img src="./photo2.jpg" alt="ডিজাইন ২" class="card-img" />
-      <h2>ডিজাইন ২</h2>
-      <p>হালকা ও আরামদায়ক কাপড়।</p>
-      <button type="button" onclick="selectDesign('card-2', 'ডিজাইন ২')">কালেকশন দেখুন</button>
+    <div class="card" id="card-2" data-category="unstitched">
+      <img src="./photo2.jpg" alt="আনস্টিচ থ্রি-পিস ডিজাইন ২" class="card-img" />
+      <span class="badge">আনস্টিচ থ্রি-পিস</span>
+      <h2>ডিজাইন ২ (SM-204)</h2>
+      <div class="price">৳ ১,৮৫০</div>
+      <p>কামিজ, ওড়না ও সালোয়ারের পূর্ণ আনস্টিচ সেট।</p>
+      <div class="card-actions">
+        <button type="button" class="btn-select" onclick="selectDesign('card-2')">সিলেক্ট</button>
+        <button type="button" class="btn-whatsapp" onclick="orderOnWhatsApp('ডিজাইন ২ (SM-204)', 'আনস্টিচ থ্রি-পিস', '৳ ১,৮৫০')">হোয়াটসঅ্যাপে কিনুন</button>
+      </div>
     </div>
 
-    <div class="card" id="card-3">
-      <img src="./photo3.jpg" alt="ডিজাইন ৩" class="card-img" />
-      <h2>ডিজাইন ৩</h2>
-      <p>সিম্পল ও এলিগেন্ট লুক।</p>
-      <button type="button" onclick="selectDesign('card-3', 'ডিজাইন ৩')">কালেকশন দেখুন</button>
+    <div class="card" id="card-3" data-category="stitched">
+      <img src="./photo3.jpg" alt="স্টিচ থ্রি-পিস ডিজাইন ৩" class="card-img" />
+      <span class="badge">স্টিচ থ্রি-পিস</span>
+      <h2>ডিজাইন ৩ (SM-109)</h2>
+      <div class="price">৳ ২,৬৯০</div>
+      <p>হালকা এমব্রয়ডারি কাজ ও আরামদায়ক ফিনিশিং।</p>
+      <div class="card-actions">
+        <button type="button" class="btn-select" onclick="selectDesign('card-3')">সিলেক্ট</button>
+        <button type="button" class="btn-whatsapp" onclick="orderOnWhatsApp('ডিজাইন ৩ (SM-109)', 'স্টিচ থ্রি-পিস', '৳ ২,৬৯০')">হোয়াটসঅ্যাপে কিনুন</button>
+      </div>
     </div>
   </main>
 
+  <section class="info-section" id="contact">
+    <div class="info-box">
+      <h3>অর্ডার ও ডেলিভারি</h3>
+      <p>পছন্দের ডিজাইনের পাশে “হোয়াটসঅ্যাপে কিনুন” চাপলে প্রোডাক্টের তথ্যসহ মেসেজ তৈরি হয়ে যাবে।</p>
+    </div>
+    <div class="info-box">
+      <h3>যোগাযোগ</h3>
+      <p>SIMORINA FASHION — ঢাকা, বাংলাদেশ। কাস্টম সাইজ বা হোলসেল কোয়ারির জন্য হোয়াটসঅ্যাপে নক করুন।</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    © 2026 SIMORINA FASHION — সর্বস্বত্ব সংরক্ষিত
+  </footer>
+
   <script>
-    let totalViews = 0;
+    // দেশের কোডসহ আপনার হোয়াটসঅ্যাপ নম্বর দিন (শূন্য বা + ছাড়া, যেমন 8801712345678)
+    const WHATSAPP_NUMBER = "8801700000000";
 
-    function selectDesign(cardId, designName) {
-      totalViews += 1;
+    function filterCategory(category) {
+      document.querySelectorAll(".card").forEach(function (card) {
+        const matches = category === "all" || card.dataset.category === category;
+        card.classList.toggle("hidden", !matches);
+      });
+    }
 
-      const allCards = document.querySelectorAll(".card");
-      allCards.forEach(function (card) {
+    function selectDesign(cardId) {
+      document.querySelectorAll(".card").forEach(function (card) {
         card.classList.remove("active-card");
       });
 
@@ -201,14 +321,17 @@
       if (selectedCard) {
         selectedCard.classList.add("active-card");
       }
+    }
 
-      const statusBar = document.getElementById("status-bar");
-      statusBar.innerHTML =
-        "আপনি এখন দেখছেন: <strong>" +
-        designName +
-        "</strong> | মোট দেখা হয়েছে: <span id='view-count'>" +
-        totalViews +
-        "</span> বার";
+    function orderOnWhatsApp(designName, categoryName, price) {
+      const message =
+        "আসসালামু আলাইকুম, আমি SIMORINA FASHION থেকে এই প্রোডাক্টটি নিতে চাই:\n" +
+        "প্রোডাক্ট: " + designName + "\n" +
+        "ক্যাটাগরি: " + categoryName + "\n" +
+        "মূল্য: " + price;
+
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener,noreferrer");
     }
   </script>
 
